@@ -36,3 +36,8 @@ body {
 .caixaResposta_texto {
     border-radius: 0.7em;
 }
+
+
+.escondido {
+    display: none;
+}
