@@ -38,6 +38,7 @@ function registrarDia(item){
         }
         let registroHoje = {
             data: new Date().toLocaleDateString('pt-br'),
+            agora: Date.now(),
             humor: humorEscolhido,
             motivo: motivoHoje.value,
             desejo: desejoAmanha.value,
@@ -63,9 +64,16 @@ registrarDia(salvarBotao);
 function adicionarHistorico(){
         let historico = document.querySelector('#historico');
         historico.textContent = "";
-        registros.forEach((item) => {
+
+        const seteDiasAtras = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+        const registrosRecentes = registros.filter((item) => {
+            return item.agora >= seteDiasAtras;
+        })
+
+        registrosRecentes.forEach((item) => {
             const p = document.createElement("p");
-            p.textContent = `data: ${item.data} | humor: ${item.humor} | motivo: ${item.motivo}`;
+            p.textContent = `data: ${item.data}\nhumor: ${item.humor}\nmotivo: ${item.motivo}`;
             historico.append(p)
             console.log(historico)
         });

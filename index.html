@@ -7,20 +7,37 @@
     <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="conteudo">
         <h1 class="title">Como você está se sentindo hoje?</h1>
         
         <div class="emocoes">
-            <button data-humor="feliz" class="emoji-botao">😊</button>
-            <button data-humor="confiante" class="emoji-botao">😊</button>
-            <button data-humor="preguicoso" class="emoji-botao">😊</button>
-            <button data-humor="bravo" class="emoji-botao">😊</button>
-            <button data-humor="sonolento" class="emoji-botao">😊</button>
-            <button data-humor="triste" class="emoji-botao">😊</button>
-            <button data-humor="assustado" class="emoji-botao">😊</button>
+            <button data-humor="feliz" class="emoji-botao">
+                <img src="images/feliz.png" alt="rosto feliz">
+                <span>Feliz</span>
+            </button>
+            <button data-humor="confiante" class="emoji-botao">
+                <img src="images/confiante.png" alt="rosto confiante">
+                <span>Confiante</span>
+            </button>
+            <button data-humor="bravo" class="emoji-botao">
+                <img src="images/bravo.png" alt="rosto bravo">
+                <span>Bravo</span>
+            </button>
+            <button data-humor="sonolento" class="emoji-botao">
+                <img src="images/sonolento.png.png" alt="rosto sonolento">
+                <span>Sonolento</span>
+            </button>
+            <button data-humor="triste" class="emoji-botao">
+                <img src="images/triste.png" alt="rosto triste">
+                <span>Triste</span>
+            </button>
+            <button data-humor="assustado" class="emoji-botao">
+                <img src="images/assustado.png" alt="rosto assustado">
+                <span>Assustado</span>
+            </button>
         </div>
 
         <div class="respostas">
@@ -37,9 +54,12 @@
         <button id="salvar-botao">Salvar resposta</button>
     </div>
 
-    <div id="historico"></div>
     <button id="mostrar-historico">Mostrar histórico</button>
-    <button id="esconder-historico" class="escondido">Esconder histórico</button>
+    <aside id="painel-historico" class="painel">
+        <button id="esconder-historico" class="escondido">✕</button>
+        <h2>Histórico da semana</h2>
+        <div id="historico"></div>
+    </aside>
 
     <script src="scripts/script.js"></script>
 </body>

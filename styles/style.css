@@ -3,41 +3,224 @@
 }
 
 :root {
-    --primary-color: #008ca5;
+    --fundo: #008ca5;
+    --fundo-escuro: #006b7f;
+    --branco: #ffffff;
+    --rosa: #ff8fab;
 }
 
 body {
-    font-family: "inconsolata";
+    font-family: "Fredoka", sans-serif;
+    background-color: var(--fundo);
+    color: var(--branco);
     text-align: center;
-    background-color: var(--primary-color);
+    margin: 0;
+    padding: 4em 1em 2em;
+}
+
+.conteudo {
+    max-width: 56.25em;
+    margin: 0 auto;
 }
 
 .title {
-
+    font-size: 2.2em;
+    font-weight: 600;
+    margin: 0 0 0.8em;
 }
 
-.selecionado {
-    background-color: pink;
+.emocoes {
+    display: flex;
+    justify-content: center;
+    gap: 0.75em;
+    margin: 0 auto 2.25em;
+}
+
+.emoji-botao {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.75em 0.25em;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 0.2em solid transparent;
+    border-radius: 1em;
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.25s, background-color 0.25s;
+}
+
+.emoji-botao span {
+    font-size: 0.85em;
+}
+
+.emoji-botao img {
+    width: 3.5em;
+    height: 3.5em;
+    object-fit: contain;
+}
+
+.emoji-botao:hover {
+    transform: translateY(-0.25em);
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.emoji-botao.selecionado {
+    background-color: #ff9eb7;
+    color: var(--fundo-escuro);
+    border-color: var(--rosa);
+    transform: translateY(-0.25em);
 }
 
 .respostas {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content:space-between;
-    margin: 0 auto;
-    max-width: 700px;
+    gap: 0.75em;
+    margin-bottom: 2em;
 }
 
 .caixaResposta {
-    
+    flex: 1;
+}
+
+.caixaResposta_titulo {
+    font-size: 1.1em;
+    font-weight: 400;
+    margin: 0 0 0.55em;
 }
 
 .caixaResposta_texto {
-    border-radius: 0.7em;
+    display: block;
+    width: 100%;
+    height: 12.5em;
+    resize: none;
+    padding: 0.875em;
+    border: none;
+    border-radius: 1em;
+    font-family: inherit;
+    font-size: 1em;
+    color: var(--fundo-escuro);
 }
 
+.caixaResposta_texto:focus {
+    outline: 0.25em solid var(--rosa);
+}
+
+#salvar-botao {
+    background-color: var(--branco);
+    color: var(--fundo-escuro);
+    border: none;
+    border-radius: 2em;
+    padding: 0.8em 2.3em;
+    font-family: inherit;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0.3em 0 var(--fundo-escuro);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#salvar-botao:hover {
+    transform: translateY(0.1em);
+    box-shadow: 0 0.2em 0 var(--fundo-escuro);
+}
+
+#salvar-botao:active {
+    transform: translateY(0.3em);
+    box-shadow: 0 0 0 var(--fundo-escuro);
+}
+
+/* histórico */
+#mostrar-historico,
+#esconder-historico {
+    margin-top: 2em;
+    background: none;
+    border: 0.2em solid var(--branco);
+    color: var(--branco);
+    border-radius: 2em;
+    padding: 0.625em 1.75em;
+    font-family: inherit;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+#mostrar-historico:hover,
+#esconder-historico:hover {
+    background-color: var(--branco);
+    color: var(--fundo);
+}
+
+#historico {
+    max-width: 56.25em;
+    margin: 1.5em auto 0;
+}
+
+#historico p {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 1em;
+    padding: 0.75em 1em;
+    text-align: left;
+    margin: 0.5em 0;
+    white-space: pre-line
+}
 
 .escondido {
     display: none;
+}
+
+@media (max-width: 43.75em) {
+    .emocoes {
+        flex-wrap: wrap;
+    }
+
+    .emoji-botao {
+        flex: 1 1 20%;
+    }
+
+    .respostas {
+        flex-direction: column;
+    }
+}
+
+#mostrar-historico {
+    position: fixed;
+    top: 1em;
+    right: 1em;
+    margin: 0;
+    z-index: 10;
+}
+
+.painel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 22em;
+    max-width: 90%;
+    height: 100%;
+    padding: 4em 1.25em 1.25em;
+    background-color: var(--fundo-escuro);
+    box-shadow: -0.3em 0 1em rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s;
+    z-index: 20;
+}
+
+body:has(#esconder-historico:not(.escondido)) .painel {
+    transform: translateX(0);
+}
+
+#esconder-historico {
+    position: absolute;
+    top: 1em;
+    right: 1em;
+    margin: 0;
+    padding: 0.3em 0.8em;
+}
+
+#historico {
+    margin: 0;
+    max-width: none;
 }
