@@ -5,10 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diário de Humor</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1 class="title">Como você está se sentindo hoje?</h1>
+    <div class="conteudo">
+        <h1 class="title">Como você está se sentindo hoje?</h1>
+        
 
+        <div class="emocoes">
+            <button data-humor="feliz" class="emoji-botao">😊</button>
+            <button data-humor="confiante" class="emoji-botao">😊</button>
+            <button data-humor="preguicoso" class="emoji-botao">😊</button>
+            <button data-humor="bravo" class="emoji-botao">😊</button>
+            <button data-humor="sonolento" class="emoji-botao">😊</button>
+            <button data-humor="triste" class="emoji-botao">😊</button>
+            <button data-humor="assustado" class="emoji-botao">😊</button>
+        </div>
 
+        <div class="respostas">
+            <div class="caixaResposta">
+                <h3 class="caixaResposta_titulo">O que fez você se sentir assim?</h3>
+                <textarea name="" id="motivo-hoje" class="caixaResposta_texto"></textarea>
+            </div>
+            <div class="caixaResposta">
+                <h3 class="caixaResposta_titulo">O que você deseja sentir amanhã?</h3>
+                <textarea name="" id="desejo-amanha" class="caixaResposta_texto"></textarea>
+            </div>
+        </div>
+
+        <button id="salvar-botao">Salvar resposta</button>
+    </div>
+    <script src="scripts/script.js"></script>
 </body>
 </html>

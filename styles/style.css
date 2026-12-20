@@ -1,0 +1,38 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #008ca5;
+}
+
+body {
+    font-family: "inconsolata";
+    text-align: center;
+    background-color: var(--primary-color);
+}
+
+.title {
+
+}
+
+.selecionado {
+    background-color: pink;
+}
+
+.respostas {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-between;
+    margin: 0 auto;
+    max-width: 700px;
+}
+
+.caixaResposta {
+    
+}
+
+.caixaResposta_texto {
+    border-radius: 0.7em;
+}
