@@ -20,7 +20,7 @@ O **Diário de Humor** é um app web feito com HTML, CSS e JavaScript para regis
 ## 🛠️ Tecnologias Utilizadas
 
 - HTML5
-- CSS3 (flexbox, `em`, media queries)
+- CSS3 (flexbox, media queries)
 - JavaScript (DOM, eventos, `localStorage`)
 
 ---
