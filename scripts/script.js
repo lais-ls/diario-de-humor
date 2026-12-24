@@ -72,13 +72,19 @@ function adicionarHistorico(){
         })
 
         registrosRecentes.sort((a, b) => b.agora - a.agora);
-        
-        registrosRecentes.forEach((item) => {
+
+        if (registrosRecentes.length == 0){
             const p = document.createElement("p");
-            p.textContent = `data: ${item.data}\nhumor: ${item.humor}\nmotivo: ${item.motivo}`;
-            historico.append(p)
-            console.log(historico)
-        });
+            p.textContent = "Nada foi registrado ainda :/";
+            historico.append(p);
+        } else {
+            registrosRecentes.forEach((item) => {
+                const p = document.createElement("p");
+                p.textContent = `data: ${item.data}\nhumor: ${item.humor}\nmotivo: ${item.motivo}`;
+                historico.append(p)
+                console.log(historico)
+            });
+        };
 }
 
 botaoHistorico.addEventListener("click", () => {
