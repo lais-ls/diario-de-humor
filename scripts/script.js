@@ -71,6 +71,8 @@ function adicionarHistorico(){
             return item.agora >= seteDiasAtras;
         })
 
+        registrosRecentes.sort((a, b) => b.agora - a.agora);
+        
         registrosRecentes.forEach((item) => {
             const p = document.createElement("p");
             p.textContent = `data: ${item.data}\nhumor: ${item.humor}\nmotivo: ${item.motivo}`;
@@ -89,7 +91,7 @@ historicoEscondido.addEventListener("click", () => {
         document.querySelector('#historico').textContent = "";
         historicoEscondido.classList.toggle("escondido");
         botaoHistorico.classList.remove("escondido")
-})
+});
 
 
 
